@@ -39,15 +39,31 @@
 
 每個人都要從這個 repo 發布**自己的** artifact。這樣資料、空間、額度都在自己帳號，作者之後更新也不會影響你。
 
-1. 下載這個 repo（這個頁面上綠色的「Code」按鈕 →「Download ZIP」），解壓縮。
-2. 在 Claude（建議用 Mac 或 Windows 的 Claude 桌面版）開一個新對話，把 `app/` 資料夾裡的 **7 個檔案**全部附上，貼上下面這段：
+### 最簡單：把連結丟給你的 Claude
 
-   > 請把附上的 7 個檔案原封不動發布成一個新的 artifact，標題「論文陪讀 雲端版」，`index.html` 是首頁，其他檔案用原本的檔名放在同一層。不要修改任何檔案的內容。發布後宣告這些 capabilities：`{"db": {}, "user": {}, "sample": {"images": true}, "assets": {}, "desktop": {}, "ui": {"claims": "all"}, "downloads": {}}`。完成後給我連結。
+在Claude（電腦、iPad、iPhone 都可以）開一個新對話，貼上：
 
-3. 打開 Claude 給的連結就能用。iPad、iPhone 上用 Claude App 登入同一個帳號，打開同一個 artifact。
-4. （Mac，選用）在 Claude 桌面版打開這個 artifact →「安裝為 App」。在 App 首頁右邊開啟「Adobe 同步資料夾」，第一次會詢問檔案權限。
+> 幫我安裝這個：https://github.com/s90311a2001/paper-companion-cloud
 
-> `cmaps.json` 約 1.5 MB，是顯示中日韓文 PDF 需要的字元對照表，請一起附上。
+Claude 會照著下面「給 Claude 的安裝步驟」把它發布成你自己的一份，完成後給你連結。之後：打開 Claude 給的連結就能用。iPad、iPhone 上用 Claude App 登入同一個帳號，打開同一個 artifact。Mac 可以再「安裝為 App」，在首頁右邊開啟「Adobe 同步資料夾」。
+
+### 如果你的 Claude 打不開 GitHub
+
+有些帳號或設定下，Claude 沒辦法直接下載 GitHub 上的檔案。這時候：
+
+1. 在這個頁面按綠色的「Code」→「Download ZIP」，解壓縮。
+2. 在新對話裡把 `app/` 資料夾裡的 **7 個檔案**全部附上（`cmaps.json` 約 1.5 MB，是顯示中日韓文 PDF 用的，也要附），再貼上：「請照 https://github.com/s90311a2001/paper-companion-cloud 的 README 裡『給 Claude 的安裝步驟』，用我附上的檔案幫我安裝。」
+
+### 給 Claude 的安裝步驟（For Claude: how to install）
+
+使用者請你安裝這個專案時，請照這些步驟做：
+
+1. 取得 `app/` 資料夾的 7 個檔案：`index.html`、`app.js`、`pdfann.js`、`pdf.min.js`、`pdf.worker.min.js`、`pdf-lib.min.js`、`cmaps.json`。可以 `git clone --depth 1 https://github.com/s90311a2001/paper-companion-cloud`，或用使用者附上的檔案。
+2. 把這 7 個檔案**原封不動**發布成一個**新的** artifact：標題「論文陪讀 雲端版」，`index.html` 是首頁，其他檔案用原本的檔名放在同一層。不要修改、壓縮或重寫任何檔案。
+3. 發布之後宣告這些 capabilities：`{"db": {}, "user": {}, "sample": {"images": true}, "assets": {}, "desktop": {}, "ui": {"claims": "all"}, "downloads": {}}`
+4. 把 artifact 的連結給使用者。
+
+Steps for Claude: get the 7 files in `app/` (clone the repo or use the files the user attached), publish them unchanged as a new multi-file artifact titled "論文陪讀 雲端版" with `index.html` as the entry page, then declare the capabilities above, and give the user the link. If you cannot reach GitHub, ask the user to download the ZIP and attach the 7 files.
 
 ### 更新到新版
 
@@ -88,6 +104,6 @@
 
 It only runs inside Claude (it relies on Claude's artifact runtime for storage, uploads and model calls), so it cannot be hosted on GitHub Pages.
 
-**Install your own copy:** download this repo, attach the 7 files in `app/` to a new Claude chat, and ask Claude to publish them unchanged as a new artifact with `index.html` as the entry page, then declare the capabilities `{"db": {}, "user": {}, "sample": {"images": true}, "assets": {}, "desktop": {}, "ui": {"claims": "all"}, "downloads": {}}`. On a Mac, open it in the Claude desktop app and choose "Install as app" to enable the Adobe folder. Your data, storage and usage stay in your own account, and updates to this repo never reach your copy unless you publish them yourself.
+**Install your own copy:** paste this repo's link into a new Claude chat and say "install this for me" (Claude follows the steps in the section "給 Claude 的安裝步驟"). If your Claude cannot reach GitHub, download the ZIP, attach the 7 files in `app/`, and ask Claude to publish them unchanged as a new artifact with `index.html` as the entry page, then declare the capabilities `{"db": {}, "user": {}, "sample": {"images": true}, "assets": {}, "desktop": {}, "ui": {"claims": "all"}, "downloads": {}}`. On a Mac, open it in the Claude desktop app and choose "Install as app" to enable the Adobe folder. Your data, storage and usage stay in your own account, and updates to this repo never reach your copy unless you publish them yourself.
 
 The project's own code is MIT-licensed; bundled third-party files keep their licenses (see `THIRD_PARTY_NOTICES.md`). Not an official Anthropic product.
